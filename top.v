@@ -5,6 +5,7 @@ module top #(
     input  rst_n,   // señal de reset (activa en bajo)
     output audio_l, // pin 56
     output audio_r  // pin 57
+    output amp_sd // pin58
 );
     localparam HALF = CLK_HZ / (440 * 2);
     
@@ -27,4 +28,5 @@ module top #(
 
     assign audio_l = tone;
     assign audio_r = tone;
+    assign amp_sd = tone;
 endmodule
