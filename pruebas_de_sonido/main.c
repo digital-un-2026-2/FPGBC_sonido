@@ -1,0 +1,120 @@
+#include <gb/gb.h>
+#include <stdint.h>
+#include "sonidos.h"
+
+#define C3(b) (b), (b)
+#define TILE_EMPTY   0
+#define TILE_ARROW_R 1
+#define TILE_COLON   2
+#define TILE_LET_A   3
+#define TOTAL_TILES  29
+
+static const uint8_t font_tiles[TOTAL_TILES * 16] = {
+    C3(0x00), C3(0x00), C3(0x00), C3(0x00), C3(0x00), C3(0x00), C3(0x00), C3(0x00),
+    C3(0x30), C3(0x18), C3(0x0C), C3(0x06), C3(0x0C), C3(0x18), C3(0x30), C3(0x00),
+    C3(0x00), C3(0x18), C3(0x18), C3(0x00), C3(0x18), C3(0x18), C3(0x00), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x66), C3(0x7E), C3(0x66), C3(0x66), C3(0x66), C3(0x00),
+    C3(0x7C), C3(0x66), C3(0x66), C3(0x7C), C3(0x66), C3(0x66), C3(0x7C), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x60), C3(0x60), C3(0x60), C3(0x66), C3(0x3C), C3(0x00),
+    C3(0x78), C3(0x6C), C3(0x66), C3(0x66), C3(0x66), C3(0x6C), C3(0x78), C3(0x00),
+    C3(0x7E), C3(0x60), C3(0x60), C3(0x7C), C3(0x60), C3(0x60), C3(0x7E), C3(0x00),
+    C3(0x7E), C3(0x60), C3(0x60), C3(0x7C), C3(0x60), C3(0x60), C3(0x60), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x60), C3(0x6E), C3(0x66), C3(0x66), C3(0x3E), C3(0x00),
+    C3(0x66), C3(0x66), C3(0x66), C3(0x7E), C3(0x66), C3(0x66), C3(0x66), C3(0x00),
+    C3(0x7E), C3(0x18), C3(0x18), C3(0x18), C3(0x18), C3(0x18), C3(0x7E), C3(0x00),
+    C3(0x1E), C3(0x06), C3(0x06), C3(0x06), C3(0x66), C3(0x66), C3(0x3C), C3(0x00),
+    C3(0x66), C3(0x6C), C3(0x78), C3(0x70), C3(0x78), C3(0x6C), C3(0x66), C3(0x00),
+    C3(0x60), C3(0x60), C3(0x60), C3(0x60), C3(0x60), C3(0x60), C3(0x7E), C3(0x00),
+    C3(0xC6), C3(0xEE), C3(0xFE), C3(0xD6), C3(0xC6), C3(0xC6), C3(0xC6), C3(0x00),
+    C3(0x66), C3(0x76), C3(0x7E), C3(0x7E), C3(0x6E), C3(0x66), C3(0x66), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x3C), C3(0x00),
+    C3(0x7C), C3(0x66), C3(0x66), C3(0x7C), C3(0x60), C3(0x60), C3(0x60), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x66), C3(0x66), C3(0x6E), C3(0x6C), C3(0x36), C3(0x00),
+    C3(0x7C), C3(0x66), C3(0x66), C3(0x7C), C3(0x78), C3(0x6C), C3(0x66), C3(0x00),
+    C3(0x3C), C3(0x66), C3(0x60), C3(0x3C), C3(0x06), C3(0x66), C3(0x3C), C3(0x00),
+    C3(0x7E), C3(0x18), C3(0x18), C3(0x18), C3(0x18), C3(0x18), C3(0x18), C3(0x00),
+    C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x3C), C3(0x00),
+    C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x66), C3(0x3C), C3(0x18), C3(0x00),
+    C3(0xC6), C3(0xC6), C3(0xC6), C3(0xD6), C3(0xFE), C3(0xEE), C3(0xC6), C3(0x00),
+    C3(0x66), C3(0x66), C3(0x3C), C3(0x18), C3(0x3C), C3(0x66), C3(0x66), C3(0x00),
+    C3(0x66), C3(0x66), C3(0x66), C3(0x3C), C3(0x18), C3(0x18), C3(0x18), C3(0x00),
+    C3(0x7E), C3(0x06), C3(0x0C), C3(0x18), C3(0x30), C3(0x60), C3(0x7E), C3(0x00)
+};
+
+static const char * const nombres_sfx[TOTAL_SFX] = {
+    "CURSOR     ",
+    "SELECCIONAR",
+    "ATRAS      ",
+    "SALTO      ",
+    "DISPARO    ",
+    "MONEDA     ",
+    "POWERUP    ",
+    "GOLPE      ",
+    "EXPLOSION  ",
+    "PASO       ",
+    "CHOQUE     ",
+    "VICTORIA   "
+};
+
+static uint8_t char_to_tile(char c) {
+    if (c >= 'A' && c <= 'Z') return (uint8_t)(TILE_LET_A + (c - 'A'));
+    if (c == '>') return TILE_ARROW_R;
+    if (c == ':') return TILE_COLON;
+    return TILE_EMPTY;
+}
+
+static void draw_text(uint8_t x, uint8_t y, const char *str) {
+    while (*str) {
+        set_bkg_tile_xy(x++, y, char_to_tile(*str++));
+    }
+}
+
+void main(void) {
+    uint8_t sel = 0;
+    uint8_t cur, prev = 0;
+    uint8_t x, y;
+
+    DISPLAY_OFF;
+    BGP_REG = 0xE4;
+    set_bkg_data(0, TOTAL_TILES, font_tiles);
+
+    for (y = 0; y < 18; y++)
+        for (x = 0; x < 20; x++)
+            set_bkg_tile_xy(x, y, TILE_EMPTY);
+
+    draw_text(2, 2, "BIBLIOTECA SONIDO");
+    draw_text(3, 7, ">");
+    draw_text(5, 7, nombres_sfx[sel]);
+    draw_text(2, 12, "ARRIBA ABAJO: SFX");
+    draw_text(2, 14, "A START: SONAR");
+    draw_text(2, 15, "B: SILENCIAR");
+
+    sonidos_init();
+    SHOW_BKG;
+    DISPLAY_ON;
+
+    while (1) {
+        cur = joypad();
+
+        if ((cur & J_UP) && !(prev & J_UP)) {
+            sel = (sel == 0) ? (TOTAL_SFX - 1) : (sel - 1);
+            draw_text(5, 7, nombres_sfx[sel]);
+            sonidos_play(SFX_CURSOR);
+        }
+        if ((cur & J_DOWN) && !(prev & J_DOWN)) {
+            sel = (sel + 1 >= TOTAL_SFX) ? 0 : (sel + 1);
+            draw_text(5, 7, nombres_sfx[sel]);
+            sonidos_play(SFX_CURSOR);
+        }
+        if (((cur & J_A) && !(prev & J_A)) || ((cur & J_START) && !(prev & J_START))) {
+            sonidos_play((SonidoID)sel);
+        }
+        if ((cur & J_B) && !(prev & J_B)) {
+            sonidos_stop();
+        }
+
+        prev = cur;
+        sonidos_update();
+        vsync();
+    }
+}
