@@ -4,7 +4,7 @@ Asignatura: Electrónica Digital II - Universidad Nacional de Colombia (2026-2)
 
 ## Integrantes
 - Cristian Camilo Niño Gutierrez
-- Edyson fabian Vargas camargo
+- Edyson Fabian Vargas camargo
 - Ana Gabriela Caicedo Cangrejo
 
 ## 📋 Tabla de Contenidos
@@ -50,21 +50,25 @@ A partir del análisis del hardware original de la Game Boy Color y las especifi
 
 El montaje físico de la etapa de audio en la FPGBC requiere una correcta interconexión entre los pines digitales de propósito general (GPIO) de la FPGA y los componentes analógicos de potencia, filtrado y detección. A partir del análisis del esquemático y la verificación en laboratorio realizada sobre la tarjeta, se identifican las siguientes rutas y funciones clave:
 
-### 4.1. Detección de Inserción del Jack y Conmutación de Audio
-En la implementación sobre el PCB, se estableció un mecanismo de sensado físico conectado directamente a la FPGA para alternar entre el altavoz y los auriculares:
+4.1. Enrutamiento de Audio, Apagado y Control de Volumen
+En la implementación sobre el PCB, la FPGA gestiona la salida de audio, el estado de energía del amplificador y el ajuste de volumen mediante las siguientes conexiones físicas:
 
-* **Pin de Detección (Pin 12 FPGA):** Funciona como la entrada digital de sensado. Al insertar el conector Jack de 3.5 mm en el socket, se cierra o abre el contacto mecánico, enviando la señal de alerta al pin 12 de la FPGA para indicar que hay un dispositivo de audio externo conectado.
-* **Señales de Audio Activas (Pines 57 y 56 FPGA):** Una vez que el sistema detecta la inserción a través del pin 12, la lógica interna de la FPGA activa de manera conjunta o conmuta las señales de audio hacia los **pines 57 y 56** para enrutar la señal correctamente hacia el conector de los audífonos.
-* **Control Lógico de Apagado (Shutdown):** Vinculado al Pin 1 del amplificador TC8002D para permitir que el SoC gestione el consumo energético de la etapa de potencia según sea necesario.
-* **Líneas de Alimentación y Referencia:** Conexiones como **Pin 1 FPGA_Vcc** y los puntos de tierra **GND**, indispensables para fijar los voltajes de referencia y evitar ruido eléctrico.
+Señales de Audio Activas (Pines 57 y 56 FPGA): Rutas de salida de audio desde la FPGA hacia la etapa analógica y el conector de audífonos / salida de audio.
+
+Control Lógico de Apagado (Pin 58 FPGA → Pin 1 TC8002D): El pin 58 de la FPGA controla la señal de shutdown conectada al pin 1 del amplificador TC8002D; al llevar esta línea a nivel bajo (0), se activa el modo de apagado del amplificador para reducir el consumo energético.
+
+Control de Volumen (Pines 120, 119 y 121 FPGA): Entradas o líneas de control asociadas al sistema de subir y bajar volumen en el hardware.
+
+Líneas de Alimentación y Referencia: Conexiones como Pin 1 FPGA_Vcc y los puntos de tierra GND, indispensables para fijar los voltajes de referencia y evitar ruido eléctrico.
 
 ### 4.2. Tabla Resumen de Pines y Conexiones
 
 | Pin / Componente | Nombre o Función | Descripción en el Sistema / Conexión |
 | :--- | :--- | :--- |
-| **Pin 12 FPGA** | Detección de Jack  | Recibe la señal física al insertar el conector de 3.5 mm para advertir al sistema sobre la presencia de audífonos. |
-| **Pin 57 y 56 FPGA** | Canales de Audio  | Se activan y gestionan en respuesta a la detección del jack para enrutar la señal hacia la salida correspondiente. |
-| **Pin 1 del TC8002D** | Control de Apagado  | Conectado a la lógica de control de la FPGA para habilitar o apagar el amplificador de potencia. |
+| **Pin 57 y 56 FPGA** | Canales de Audio  | Salidas de audio desde la FPGA hacia la etapa analógica y el conector de salida / audífonos. |
+|**Pin 58 FPGA** |	Control de Apagado (Shutdown) |	Conecta con el Pin 1 del TC8002D; al ponerse en nivel bajo (0), activa el apagado del amplificador para reducir el consumo energético. |
+| **Pin 1 del TC8002D** | Control de Apagado  | Recibe la señal de control desde el Pin 58 de la FPGA para habilitar o apagar el amplificador de potencia. |
+|**Pines 120, 119 y 121 FPGA	| Control de Volumen |	Líneas asociadas al sistema de subir y bajar volumen en el hardware. |
 | **Pin 1 FPGA_Vcc** | Alimentación | Línea de voltaje (VCC) para alimentar y estabilizar los componentes de la etapa analógica. |
 | **GND** | Tierra | Planos de masa comunes para la referencia de voltajes y mitigación de ruido. |
 
