@@ -68,7 +68,7 @@ Líneas de Alimentación y Referencia: Conexiones como Pin 1 FPGA_Vcc y los punt
 | **Pin 57 y 56 FPGA** | Canales de Audio  | Salidas de audio desde la FPGA hacia la etapa analógica y el conector de salida / audífonos. |
 |**Pin 58 FPGA** |	Control de Apagado (Shutdown) |	Conecta con el Pin 1 del TC8002D; al ponerse en nivel bajo (0), activa el apagado del amplificador para reducir el consumo energético. |
 | **Pin 1 del TC8002D** | Control de Apagado  | Recibe la señal de control desde el Pin 58 de la FPGA para habilitar o apagar el amplificador de potencia. |
-|**Pines 120, 119 y 121 FPGA	| Control de Volumen |	Líneas asociadas al sistema de subir y bajar volumen en el hardware. |
+|**Pines 120, 119 y 121 FPGA**	| Control de Volumen |	Líneas asociadas al sistema de subir y bajar volumen en el hardware. |
 | **Pin 1 FPGA_Vcc** | Alimentación | Línea de voltaje (VCC) para alimentar y estabilizar los componentes de la etapa analógica. |
 | **GND** | Tierra | Planos de masa comunes para la referencia de voltajes y mitigación de ruido. |
 
