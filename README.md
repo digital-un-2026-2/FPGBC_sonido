@@ -50,16 +50,17 @@ A partir del análisis del hardware original de la Game Boy Color y las especifi
 
 El montaje físico de la etapa de audio en la FPGBC requiere una correcta interconexión entre los pines digitales de propósito general (GPIO) de la FPGA y los componentes analógicos de potencia, filtrado y detección. A partir del análisis del esquemático y la verificación en laboratorio realizada sobre la tarjeta, se identifican las siguientes rutas y funciones clave:
 
-4.1. Enrutamiento de Audio, Apagado y Control de Volumen
-En la implementación sobre el PCB, la FPGA gestiona la salida de audio, el estado de energía del amplificador y el ajuste de volumen mediante las siguientes conexiones físicas:
+### 4.1. Enrutamiento de Audio, Apagado y Control de Volumen
 
-Señales de Audio Activas (Pines 57 y 56 FPGA): Rutas de salida de audio desde la FPGA hacia la etapa analógica y el conector de audífonos / salida de audio.
+* **En la implementación sobre el PCB, la FPGA gestiona la salida de audio, el estado de energía del amplificador y el ajuste de volumen mediante las siguientes conexiones físicas:
 
-Control Lógico de Apagado (Pin 58 FPGA → Pin 1 TC8002D): El pin 58 de la FPGA controla la señal de shutdown conectada al pin 1 del amplificador TC8002D; al llevar esta línea a nivel bajo (0), se activa el modo de apagado del amplificador para reducir el consumo energético.
+* **Señales de Audio Activas (Pines 57 y 56 FPGA): Rutas de salida de audio desde la FPGA hacia la etapa analógica y el conector de audífonos / salida de audio.
 
-Control de Volumen (Pines 120, 119 y 121 FPGA): Entradas o líneas de control asociadas al sistema de subir y bajar volumen en el hardware.
+* **Control Lógico de Apagado (Pin 58 FPGA → Pin 1 TC8002D): El pin 58 de la FPGA controla la señal de shutdown conectada al pin 1 del amplificador TC8002D; al llevar esta línea a nivel bajo (0), se activa el modo de apagado del amplificador para reducir el consumo energético.
 
-Líneas de Alimentación y Referencia: Conexiones como Pin 1 FPGA_Vcc y los puntos de tierra GND, indispensables para fijar los voltajes de referencia y evitar ruido eléctrico.
+* **Control de Volumen (Pines 120, 119 y 121 FPGA): Entradas o líneas de control asociadas al sistema de subir y bajar volumen en el hardware.
+
+* **Líneas de Alimentación y Referencia: Conexiones como Pin 1 FPGA_Vcc y los puntos de tierra GND, indispensables para fijar los voltajes de referencia y evitar ruido eléctrico.
 
 ### 4.2. Tabla Resumen de Pines y Conexiones
 
