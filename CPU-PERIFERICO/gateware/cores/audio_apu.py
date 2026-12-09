@@ -1,5 +1,3 @@
-"""Core LiteX para el subsistema de audio (APU/PWM + amplificador TC8002D)."""
-
 from pathlib import Path
 
 from migen import ClockSignal, Instance, ResetSignal
@@ -7,45 +5,35 @@ from migen import ClockSignal, Instance, ResetSignal
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
 
-RTL_DIR = Path(__file__).resolve().parents[2] / "rtl"
+RTL_DIR = Path(__file__).resolve().parents[1] / "rtl"
 
 
-def audio_sources():
-    """Fuentes RTL requeridas por el periférico de audio."""
-    return [RTL_DIR / "audio_top.v"]
-
-
-class AudioAPU(LiteXModule):
-    """Periférico de audio PWM con control CSR para el SoC FPGBC."""
+class AudioCSRCore(LiteXModule):
+    """Núcleo LiteX de audio por PWM y control TC8002D (patrón FPGBC_pantalla)."""
 
     def __init__(self, platform, pads, sys_clock_domain="sys"):
-        # CSRs en dominio sys (coinciden con intermediario_audio.md).
         self._ctrl = CSRStorage(fields=[
-            CSRField("enable",  size=1, description="Habilita el subsistema de audio."),
+            CSRField("enable",  size=1, description="Habilita el bloque de audio."),
             CSRField("tone_en", size=1, description="Habilita la salida de tono PWM."),
-            CSRField("amp_sd",  size=1, description="Control del pin de shutdown del TC8002D."),
+            CSRField("amp_sd",  size=1, description="Control de shutdown del TC8002D."),
         ])
         self._tone = CSRStorage(fields=[
-            CSRField("half_period", size=24, description="Semiperíodo en ciclos de clk_sys."),
+            CSRField("half_period", size=24, description="Semiperíodo en ciclos de reloj."),
             CSRField("duty",        size=8,  description="Ciclo útil PWM (0..255)."),
         ])
         self._status = CSRStatus(fields=[
-            CSRField("active", size=1, description="Indica si el bloque está habilitado."),
+            CSRField("active", size=1, description="Estado activo del periférico."),
         ])
 
         # # #
 
         if platform is not None:
-            for source in audio_sources():
-                platform.add_source(str(source))
-
-        clk_sys = ClockSignal(sys_clock_domain)
-        rst_sys = ResetSignal(sys_clock_domain)
+            platform.add_source(str(RTL_DIR / "audio_top.v"))
 
         self.specials += [
             Instance("audio_top",
-                i_clk         = clk_sys,
-                i_rst         = rst_sys,
+                i_clk         = ClockSignal(sys_clock_domain),
+                i_rst         = ResetSignal(sys_clock_domain),
                 i_enable      = self._ctrl.fields.enable,
                 i_tone_en     = self._ctrl.fields.tone_en,
                 i_amp_sd_ctrl = self._ctrl.fields.amp_sd,
