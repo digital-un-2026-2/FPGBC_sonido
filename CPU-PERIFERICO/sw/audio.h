@@ -10,4 +10,4 @@ void audio_play_freq(uint32_t freq_hz, uint8_t duty);
 void audio_stop(void);
 bool audio_is_active(void);
 
-#endif /* FPGBC_AUDIO_H */
+#endif
