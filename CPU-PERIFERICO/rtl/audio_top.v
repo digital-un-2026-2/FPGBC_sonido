@@ -1,13 +1,11 @@
 module audio_top (
     input  wire        clk,
     input  wire        rst,
-    // Interfaz de control desde CSR / bus
     input  wire        enable,
     input  wire        tone_en,
     input  wire        amp_sd_ctrl,
     input  wire [23:0] half_period,
     input  wire [7:0]  duty,
-    // Salidas físicas hacia FPGA / etapa analógica
     output wire        audio_l,
     output wire        audio_r,
     output wire        amp_sd
@@ -17,7 +15,6 @@ module audio_top (
     reg        tone_wave;
     reg [7:0]  pwm_cnt;
 
-    // Generador de onda de tono y portadora PWM de 8 bits
     always @(posedge clk) begin
         if (rst || !enable) begin
             tone_cnt  <= 24'd0;
@@ -38,10 +35,10 @@ module audio_top (
         end
     end
 
-    wire audio_pwm = enable && tone_en && tone_wave && (pwm_cnt < duty);
+    wire pwm_signal = enable && tone_en && tone_wave && (pwm_cnt < duty);
 
-    assign audio_l = audio_pwm;
-    assign audio_r = audio_pwm;
+    assign audio_l = pwm_signal;
+    assign audio_r = pwm_signal;
     assign amp_sd  = enable ? amp_sd_ctrl : 1'b0;
 
 endmodule
