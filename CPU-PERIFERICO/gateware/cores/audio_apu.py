@@ -13,7 +13,6 @@ def audio_sources():
 
 
 class AudioAPU(LiteXModule):
-    """Periférico de audio PWM y amplificador TC8002D con registros CSR (estilo FPGBC_pantalla)."""
 
     def __init__(self, platform, pads, sys_clock_domain="sys"):
         self._ctrl = CSRStorage(fields=[
