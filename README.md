@@ -34,7 +34,8 @@ En esta sección se muestra cómo sale el sonido del sistema y los dos caminos q
 
 - **Bloques y señales:** Detalla los bloques que manejan el sonido y las señales que controlan cuándo se activa cada salida.
 
-<img width="1211" height="576" alt="image" src="https://github.com/user-attachments/assets/9b04768d-3f75-4f95-9cdf-15a7902e610c" />
+<img width="637" height="513" alt="image" src="https://github.com/user-attachments/assets/e1c8c43f-e31f-4b3e-bc31-aa253edf6463" />
+
 
 - **Vista general:** Resume cómo se conecta todo el sistema de sonido con el resto del proyecto.
 
