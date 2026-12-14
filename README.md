@@ -3,9 +3,9 @@ Módulo de Sonido para la FPGBC (Game Boy Color)
 Asignatura: Electrónica Digital II - Universidad Nacional de Colombia (2026-2)
 
 ## Integrantes
-- Cristian Camilo Niño Gutierrez
-- Edyson Fabian Vargas Camargo
-- Ana Gabriela Caicedo Cangrejo
+- Cristian Camilo Niño Gutierrez (1000789572)
+- Edyson Fabian Vargas Camargo (1022931354)
+- Ana Gabriela Caicedo Cangrejo (1000324490)
 
 ## 📋 Tabla de Contenidos
 1. [Descripción General](#1-descripción-general)
