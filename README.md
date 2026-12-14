@@ -25,7 +25,8 @@ Este repositorio contiene el diseño, la documentación teórica y la implementa
 ## 2. Arquitectura y Diagrama de Bloques 
 En esta sección se muestra cómo sale el sonido del sistema y los dos caminos que puede tomar: ir hacia el **jack** (audífonos) o hacia el **parlante** de la Game Boy Color.
 
-<img width="991" height="450" alt="image" src="https://github.com/user-attachments/assets/cf7ef2f0-11ed-4c4e-9d8d-5b97cb28dc2d" />
+<img width="1455" height="700" alt="image" src="https://github.com/user-attachments/assets/d8dbf5bb-4ce8-4de7-93f8-f459ce29f5d1" />
+
 
 - **Caminos de salida:** Muestra cómo se divide el audio para ir al jack o al parlante.
 
