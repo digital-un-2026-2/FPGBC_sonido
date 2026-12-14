@@ -38,6 +38,10 @@ En esta sección se muestra cómo sale el sonido del sistema y los dos caminos q
 
 - **Vista general:** Resume cómo se conecta todo el sistema de sonido con el resto del proyecto.
 
+  <img width="606" height="256" alt="image" src="https://github.com/user-attachments/assets/cabf3ffc-e402-4c3f-a849-dbdd774c7dfb" />
+
+- **Esquema de contexto.**
+
 ---
 
 ## 3. Ingeniería Inversa: Subsistema de Audio (APU)
