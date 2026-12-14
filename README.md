@@ -43,10 +43,11 @@ En esta sección se muestra cómo sale el sonido del sistema y los dos caminos q
 
 - **Esquema de contexto.**
 
-- <img width="1080" height="843" alt="IMG_20261214_100317" src="https://github.com/user-attachments/assets/ceca4cbb-f3c6-48af-abc7-a65e0d845aa8" />
+<img width="1080" height="981" alt="IMG_20261214_103017" src="https://github.com/user-attachments/assets/a1c675b4-a0bf-4b7c-8d0b-69da91e6ac8f" />
+
 
 - **Camino de datos.**
-- 
+
 
 ---
 
